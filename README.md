@@ -1,2 +1,10 @@
-# Nutrix-AI
-Personal Nutrition Tracker
+# NUTRIX 4.1 – Smartphone Gemini
+1. Cloudflare Dashboard öffnen, Workers & Pages, Create application / Create Worker, Hello World auswählen, Name nutrix-ai, Deploy.
+2. Edit code: gesamten Inhalt von worker.mjs einfügen, Deploy.
+3. Settings → Variables and Secrets → Add. GEMINI_API_KEY (Secret): eigener Google AI Studio Schlüssel. NUTRIX_TOKEN (Secret): zufälliger privater Zugangscode, mindestens 24 Zeichen, am besten 32+ aus Passwortmanager. APP_ORIGIN (Text): https://DEINNAME.github.io (ohne Repository-Pfad oder abschließenden Slash). GEMINI_MODEL optional (Text): Modell-ID aus AI Studio, Standard gemini-3.1-flash-lite. Speichern/Deploy.
+4. Worker-Adresse kopieren (https://nutrix-ai.DEINNAME.workers.dev). App-Dateien index.html, sw.js, manifest.json, icon-192.png, icon-512.png auf das bisherige GitHub Pages Repository hochladen. Worker und Tests gehören nicht auf die öffentliche App-Seite.
+5. App über HTTPS öffnen, Smart Scan → KI-Verbindung einrichten. Worker-Adresse und privaten Zugangscode eingeben, speichern. Foto oder Text hinzufügen, analysieren, Zutaten zuordnen und Mengen prüfen, dann speichern.
+
+API-Key niemals in App, GitHub oder Chat eintragen. Der separate Zugangscode wird lokal im Browser gespeichert, nicht verschlüsselt; nur auf eigenen Geräten verwenden. Bei Verlust im Worker rotieren. Origin-Prüfung ist zusätzliche Browser-Schutzmaßnahme, keine Authentifizierung. Der Worker hat kein serverseitiges Tageslimit; Google-Quota und kostenlose Projektkonfiguration prüfen, keine Abrechnung aktivieren, falls null Kosten gewünscht. Kein automatischer Modellwechsel. Fotos und Text gehen an Gemini; keine Profil- oder Zyklusdaten. Google-Datennutzungsbedingungen prüfen. Die lokale Lebensmittelliste ist begrenzt; BLS/USDA sind noch nicht vollständig importiert. Keine Live-API- oder Smartphone-Tests durchgeführt. Die alte lokale ChatGPT-Option ist nur mit dem bisherigen 4.0-Server nutzbar; der manuelle Import bleibt verfügbar.
+
+Tests: node test.cjs; node hybrid-test.cjs; node worker-test.mjs (Mock, keine echten API-Aufrufe).
