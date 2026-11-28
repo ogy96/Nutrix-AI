@@ -1,22 +1,18 @@
-# NUTRIX 4.4 — Scanner update
+# NUTRIX 4.6 — Nutrition engine update
 
-## Deploy
-
-Replace `index.html` and `sw.js` in the existing GitHub Pages repository. The Cloudflare Worker remains at version 4.3; its working Gemini model configuration and secrets do not need to be changed. Local storage keys are unchanged. Export a backup before updating.
+## Deployment
+Replace `index.html` and `sw.js` in the existing GitHub Pages root. Replace the Cloudflare Worker code with `worker.txt` (identical to `worker.mjs`) and deploy. Existing secrets and the configured `GEMINI_MODEL` remain unchanged. `USDA_API_KEY` is optional. Export a backup before updating; storage keys are unchanged.
 
 ## Changes
+- Canonical food-name matching for cooked pasta variants, including “Spaghetti, gegart”; raw and dry preparations stay separate.
+- Reconcile simple explicit total meal weights, preserving relative ingredient proportions.
+- Automatically query the optional USDA endpoint and Open Food Facts for unresolved foods. Only unique canonical exact matches are accepted automatically; other results require manual confirmation.
+- Batch request Gemini for estimated kcal/protein/carbohydrate/fat per 100 g when database matching fails. Estimates carry a source label and are validated for nonnegative values, energy/macro consistency and plausible mass. These checks do not prove nutritional accuracy. Unknown vitamins, minerals, fiber and sugar are not estimated by the fallback. Daily tracking sums known values only.
+- Hide incomplete totals and disable saving when ingredients remain unresolved; allow users to correct assignments. Retain the current mobile scanner, barcode support and desktop navigation alignment.
+- Connection diagnostics now accepts Worker versions 4.3–4.6; the new fallback specifically requires 4.6.
 
-- Separate capture and result views, automatic exact/alias food matching, editable serving sizes, immediate calorie and macronutrient totals, portion-based energy ranges, and collapsible micronutrient details.
-- Unmatched ingredients remain explicit; the user can search Open Food Facts from the result view. Incomplete results cannot be saved until ingredients are assigned or deliberately removed. Food source coverage is limited; full BLS and USDA import is not included.
-- Raw egg values per 100 g edible portion: USDA FoodData Central SR Legacy, ID 171287 (https://fdc.nal.usda.gov/food-details/171287/nutrients). The other existing reference entries are retained.
-- When both image and text are present, the user confirms that they refer to the same meal. This is not automatic contradiction detection.
-- AI settings are available from Profile, with the original connection test retained. Invalid header characters are rejected before network requests.
-- Local EAN-13, EAN-8 and UPC-A barcode decoding (UPC-A may be represented as EAN-13 with a leading zero); native BarcodeDetector remains an optional acceleration path. Live camera, still-photo fallback and manual entry. Local decoder uses scanlines and checksum validation; angled, blurred, curved, damaged or small barcodes may fail. UPC-E and QR are not supported by the fallback. No external barcode script required.
+## Data sources and limitations
+Local references are generic approximations; USDA search requires the optional key; automatic matching remains conservative and does not implement full semantic search. Full BLS 4.0 dataset integration is not included (the official download returned a security challenge during research). Open Food Facts search is best suited to branded products. Missing values are not proof of zero intake. The fallback can require an additional Gemini request per meal, consuming free-tier quota. Portion ranges do not include nutrient-composition uncertainty. No live API, real iPhone, or weighed-meal accuracy benchmark has been performed. Existing security findings remain open.
 
 ## Tests
-
-Run `node test.cjs`, `node hybrid-test.cjs`, `node scanner-test.cjs`, `node worker-test.mjs`. Optional Chromium DOM integration test: `python browser-test.py` with Playwright, Pillow and Chromium at `/usr/bin/chromium`. The browser test uses in-memory HTML and simulated local storage and API responses because direct navigation is restricted in the test environment. Tested editable portion, save, unresolved ingredient blocking, online matching, settings, synthetic barcode photo and mocked product lookup. Real iOS camera, live service worker deployment, live Open Food Facts and Gemini requests remain untested in this release. Existing security limitations remain; this is not a security audit.
-
-## Version 4.5
-
-Deploy index.html and sw.js to the existing GitHub Pages root. Replace the Cloudflare Worker code with worker.txt and deploy; existing secrets and GEMINI_MODEL remain unchanged. Optional: create a USDA FoodData Central API key at https://fdc.nal.usda.gov/api-key-signup and store it as the Cloudflare secret USDA_API_KEY to enable the USDA button for unmatched ingredients. No key is required for the expanded local catalog. USDA search results require user confirmation. Generic local additions are approximate reference values, not a verified full BLS/USDA import. Missing micronutrients remain unknown. The Worker prompt requests recipe decomposition and explicit consumed weights; local normalization is limited to simple total-weight descriptions. Confirmed food matches are remembered locally. No automatic AI nutrient fallback, full semantic matching, or ground-truth accuracy benchmark is included. Tests: node test.cjs; node hybrid-test.cjs; node scanner-test.cjs; node worker-test.mjs; python desktop-test.py; python browser-test.py. All passed locally with mocked external services; physical iOS and live API tests outstanding. Existing security findings remain open.
+Run `node test.cjs`, `node hybrid-test.cjs`, `node scanner-test.cjs`, `node worker-test.mjs`, `python browser-test.py`, `python desktop-test.py`, and `python accuracy-browser-test.py` with Playwright, Pillow and Chromium installed. API responses are mocked. The garlic pasta regression fixture produces approximately 891 kcal for 500 g, not a measured nutrition value.
