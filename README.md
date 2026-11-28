@@ -1,3 +1,17 @@
+# NUTRIX 4.9 — Consistency Engine
+
+Identical text-only requests reuse a locally stored nutritional recipe. Simple explicit total weights are scaled deterministically; explicit ingredient quantities and preparation qualifiers are preserved in cache keys. A generic garlic pasta reference (94% cooked pasta, 3% oil, 3% garlic, no cheese assumed) is available offline. Other meals use the existing hybrid pipeline, then store a complete validated result. The cache holds up to 100 recipes and is included in local backups. User corrections are stored when saving a Smart Scan meal. Use **Weitere Optionen > Neu analysieren (ohne Rezeptcache)** to refresh a recipe. Photos are not cached or matched to text recipes. Different preparation descriptions may require a new analysis. Cached estimates are not measured nutritional values. The full BLS dataset remains absent. Missing micronutrients remain unknown. Gemini temperature is set to zero to reduce variability on new requests; this does not guarantee determinism. The frontend cache is what provides repeatability. Cache eviction, clearing local data, or switching devices may produce new estimates. Existing security limitations remain.
+
+## Deployment
+
+Upload `index.html`, `sw.js`, `manifest.json`, both icons and optionally `README.md` to the existing GitHub Pages repository. Deploy `worker.txt` to the existing Cloudflare Worker to use the updated inference configuration. Keep existing secrets and model configuration. Back up existing data first. No additional key is required.
+
+## Tests
+
+Run `node consistency-test.cjs` and `python consistency-browser-test.py` in addition to the prior tests. New tests cover reference calculation, aliases, recipe variants, scaling, validation and offline mobile Chromium logging without fetch calls. Physical iOS and live Gemini tests were not performed. The reference recipe is an assumption, not a weighed-meal benchmark.
+
+---
+
 # NUTRIX 4.8 – Cycle & Dark Mode
 
 Dark mode is the default for new installations; existing theme preferences are preserved. The optional cycle tracker includes month navigation, daily bleeding and symptom logs, mood, pain, temperature, notes, cycle history and descriptive symptom counts. Period predictions use recent recorded intervals or the configured default; displayed ranges are heuristic, not validated confidence intervals. Possible fertile days are calendar estimates only, not contraception or ovulation confirmation. Cycle data remains in local browser storage and is included in unencrypted backups.
