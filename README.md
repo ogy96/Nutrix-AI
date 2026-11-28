@@ -1,3 +1,13 @@
+# NUTRIX 4.8 – Cycle & Dark Mode
+
+Dark mode is the default for new installations; existing theme preferences are preserved. The optional cycle tracker includes month navigation, daily bleeding and symptom logs, mood, pain, temperature, notes, cycle history and descriptive symptom counts. Period predictions use recent recorded intervals or the configured default; displayed ranges are heuristic, not validated confidence intervals. Possible fertile days are calendar estimates only, not contraception or ovulation confirmation. Cycle data remains in local browser storage and is included in unencrypted backups.
+
+Deployment: upload index.html, sw.js, manifest.json and both icons to GitHub Pages. The 4.7 Worker is unchanged and included for completeness. Existing credentials stay unchanged.
+
+Tests: node test.cjs; node hybrid-test.cjs; node scanner-test.cjs; node worker-test.mjs; python cycle-browser-test.py; python desktop-test.py; python simple-test.py. These passed in this environment using Chromium and mocked external APIs where applicable. Physical iOS/Android tests and clinical validation remain outstanding.
+
+---
+
 # NUTRIX 4.6 — Nutrition engine update
 
 ## Deployment
@@ -16,3 +26,7 @@ Local references are generic approximations; USDA search requires the optional k
 
 ## Tests
 Run `node test.cjs`, `node hybrid-test.cjs`, `node scanner-test.cjs`, `node worker-test.mjs`, `python browser-test.py`, `python desktop-test.py`, and `python accuracy-browser-test.py` with Playwright, Pillow and Chromium installed. API responses are mocked. The garlic pasta regression fixture produces approximately 891 kcal for 500 g, not a measured nutrition value.
+
+## Version 4.7
+
+Gemini returns optional per-100 g macro estimates alongside recognized ingredients, including whole dishes. Local and optional USDA matches take precedence. Valid same-response estimates avoid a separate estimation request; unresolved or invalid results display an explicit error and retain the capture form. Ingredient editing is collapsed by default. Update index.html, sw.js and the deployed Worker (worker.txt). Existing secrets remain unchanged. Tests: node test.cjs, node hybrid-test.cjs, node worker-test.mjs, node scanner-test.cjs, python accuracy-browser-test.py, python simple-test.py, python desktop-test.py. These use simulated API responses. The legacy browser-test.py did not complete in the available test window. No physical iOS or live Gemini test performed.
