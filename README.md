@@ -44,3 +44,12 @@ Run `node test.cjs`, `node hybrid-test.cjs`, `node scanner-test.cjs`, `node work
 ## Version 4.7
 
 Gemini returns optional per-100 g macro estimates alongside recognized ingredients, including whole dishes. Local and optional USDA matches take precedence. Valid same-response estimates avoid a separate estimation request; unresolved or invalid results display an explicit error and retain the capture form. Ingredient editing is collapsed by default. Update index.html, sw.js and the deployed Worker (worker.txt). Existing secrets remain unchanged. Tests: node test.cjs, node hybrid-test.cjs, node worker-test.mjs, node scanner-test.cjs, python accuracy-browser-test.py, python simple-test.py, python desktop-test.py. These use simulated API responses. The legacy browser-test.py did not complete in the available test window. No physical iOS or live Gemini test performed.
+
+
+## Version 5.0 — Daily diary
+
+Tap the energy heading or remaining calorie number to view daily entries, grouped by meal. Edit individual ingredients or scale an entire recorded meal; calorie and nutrient totals update immediately. Estimated gram ranges scale with portions and can be edited per ingredient. Day ranges sum the available estimates and are not calibrated confidence intervals. Food and supplement nutrient coverage is recalculated from the selected date, using known nutrient data only. Generic nutrient profiles remain approximations; missing data is not zero.
+
+Update the frontend and service worker; the 4.9 backend is unchanged.
+
+New mobile Chromium tests: `python diary-browser-test.py` and `python nutrient-browser-test.py`. Physical iOS and live API testing remain outstanding.
